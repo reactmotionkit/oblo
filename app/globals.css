@@ -1,0 +1,370 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@source "../components";
+@source "../lib";
+
+@theme inline {
+  --font-display: var(--font-unbounded), "Unbounded", "Syne", sans-serif;
+  --font-sans: var(--font-familjen), "Familjen Grotesk", "Work Sans", sans-serif;
+  --color-accent: var(--accent);
+  --color-ink: var(--ink);
+  --color-light: var(--light);
+  --color-ink-raised: var(--ink-raised);
+  --color-pack-1: var(--pack-1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--ink);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* the page frame: the container every design unit is measured against */
+.page {
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+/* one composition per frame: the desktop poster and the phone poster */
+.mb {
+  display: none !important;
+}
+@media (max-width: 767.98px) {
+  .dk {
+    display: none !important;
+  }
+  .mb {
+    display: block !important;
+  }
+}
+/* 768 to 1023: the poster keeps its composition; the nav keeps the bean and trades the four
+   blocks and the fixed button for the phone's menu circle, drawn at a fixed unit */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .dk-wide {
+    display: none !important;
+  }
+  .mb-nav {
+    display: block !important;
+    --u: var(--compact-u);
+  }
+}
+
+/* compact desktop (768 to 1279): the order capsule wraps to two rows, the sentence on top */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .order {
+    --order-r: 48px;
+    flex-wrap: wrap;
+    height: auto !important;
+    padding: 12px 18px 12px 28px !important;
+    row-gap: 8px;
+    border-radius: 48px !important;
+  }
+  .order > .order-line {
+    width: auto !important;
+    flex: 1 1 calc(100% - 100px) !important;
+  }
+}
+
+/* touch: a target smaller than --tap gets an invisible hit area of --tap around its centre */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, var(--tap));
+  height: max(100%, var(--tap));
+  transform: translate(-50%, -50%);
+}
+
+.part {
+  position: relative;
+  width: 100%;
+}
+
+.disp {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.txt {
+  font-family: var(--font-text);
+  margin: 0;
+}
+
+/* the button: a light capsule carrying an ink circle with an off-centre dot */
+.cap {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 16);
+  /* never shorter than a finger (the poster shrinks between 768 and 1023) */
+  height: max(calc(var(--u) * 64), var(--tap));
+  border-radius: 9999px;
+  background: var(--light);
+  box-shadow: 0 calc(var(--u) * 10) 0 var(--drop);
+  padding: 0 calc(var(--u) * 30) 0 calc(var(--u) * 6);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: max(calc(var(--u) * 16), min(16px, var(--t-min)));
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+/* the circle: <i> carries the entrance, <b> is the ball that rolls on hover and turns with the scroll */
+.cap > i {
+  position: relative;
+  flex: none;
+  display: block;
+  width: max(calc(var(--u) * 52), calc(var(--tap) - 10px));
+  height: max(calc(var(--u) * 52), calc(var(--tap) - 10px));
+}
+.cap > i > b {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: rotate(var(--turn, 0deg));
+  transition:
+    transform var(--quarter-ms) var(--click),
+    scale var(--press-ms) var(--click);
+}
+.cap > i > b::after {
+  content: "";
+  position: absolute;
+  width: 19%;
+  height: 19%;
+  border-radius: 50%;
+  background: var(--light);
+  left: 60%;
+  top: 23%;
+}
+.cap > span {
+  transition: transform var(--quarter-ms) var(--click);
+}
+@media (hover: hover) {
+  .cap:hover > i > b {
+    transform: translateX(var(--run, 0px)) rotate(calc(var(--turn, 0deg) + var(--spin, 0deg)));
+  }
+  .cap:hover > span {
+    transform: translateX(var(--slide, 0px));
+  }
+}
+.cap:active > i > b {
+  scale: var(--press);
+}
+.cap--lg {
+  height: max(calc(var(--u) * 80), var(--tap));
+  font-size: max(calc(var(--u) * 20), min(20px, var(--t-min)));
+  padding-right: calc(var(--u) * 40);
+  gap: calc(var(--u) * 20);
+}
+.cap--lg > i,
+.cap--lg > i > b {
+  width: max(calc(var(--u) * 66), calc(var(--tap) - 10px));
+  height: max(calc(var(--u) * 66), calc(var(--tap) - 10px));
+}
+/* on the light ground the fixed button inverts: ink capsule, light circle */
+.cap--ink {
+  background: var(--ink);
+  color: var(--light);
+}
+.cap--fold.cap--ink {
+  box-shadow:
+    0 0 0 3px var(--light),
+    0 calc(var(--u) * 10) 0 var(--drop);
+}
+.cap--ink > i > b {
+  background: var(--light);
+}
+.cap--ink > i > b::after {
+  background: var(--ink);
+}
+.cap--full {
+  justify-content: flex-start;
+}
+.cap--full > span {
+  flex: 1;
+  text-align: center;
+  padding-right: calc(var(--u) * 40);
+}
+/* the fixed button past the hero closes onto its wheel; hover or focus opens it again */
+.cap--fold {
+  /* a rim in the ground's colour: over a shape of its own colour the button still reads */
+  box-shadow:
+    0 0 0 3px var(--ink),
+    0 calc(var(--u) * 10) 0 var(--drop);
+  max-width: calc(var(--cap-w, 100vw) + var(--u) * 30);
+  overflow: hidden;
+  transition:
+    max-width var(--click-ms) var(--rise),
+    padding-right var(--click-ms) var(--rise);
+}
+.cap--fold.is-folded:not(:hover):not(:focus-visible) {
+  max-width: max(calc(var(--u) * 64), var(--tap));
+  padding-right: calc(var(--u) * 6);
+}
+/* folded or opening, the ball does not run along the capsule and the label does not slide */
+@media (hover: hover) {
+  .cap--fold.is-folded:hover > i > b {
+    transform: rotate(var(--turn, 0deg));
+  }
+  .cap--fold.is-folded:hover > span {
+    transform: none;
+  }
+}
+
+/* the desktop hero is exactly one screen: on wide, short windows its unit follows the height */
+.hero-fit {
+  --ug: calc(100cqw / 1440);
+  --u: min(var(--ug), calc(100svh / 800));
+  /* spare width on wide, short windows: the scene keeps to the right, the words to the left */
+  --hx: calc(100cqw - var(--u) * 1440);
+  --hh: clamp(calc(var(--u) * 800), 100svh, calc(var(--u) * 900));
+  height: var(--hh);
+  background: var(--accent);
+}
+
+/* plain buttons used as drawn objects */
+.bare {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+input::placeholder {
+  color: var(--light);
+  opacity: var(--placeholder-alpha);
+}
+
+/* focus: a 3 px ring that follows the thing's own round outline, ink on light grounds and
+   light on dark ones; inside a dark part, a light card or hill switches back with .on-light */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+:where(a, button, input):focus-visible {
+  border-radius: 9999px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--light);
+}
+.on-dark .on-light :focus-visible,
+.on-light:focus-visible {
+  outline-color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* nav and footer blocks: the shape quarter-turns and goes light, and stays turned until you leave */
+.blk svg {
+  transition: transform var(--quarter-ms) var(--click);
+}
+.blk path {
+  transition: fill var(--quarter-ms) linear;
+}
+@media (hover: hover) {
+  .blk:hover svg {
+    transform: rotate(90deg);
+  }
+  .blk:hover path {
+    fill: var(--light);
+  }
+}
+.blk:active svg {
+  transform: rotate(90deg);
+}
+
+/* question rows: the half quarter-turns on hover; open, its other half slides in and closes the circle */
+.qmark {
+  transition: transform var(--quarter-ms) var(--click);
+}
+.qmark path {
+  transition:
+    fill var(--close-ms) linear,
+    transform var(--close-ms) var(--click),
+    opacity var(--close-ms) linear;
+}
+@media (hover: hover) {
+  .qrow:hover .qmark--shut {
+    transform: rotate(90deg);
+  }
+}
+
+/* grind blocks: the chosen one quarter-turns and fills light; the others are light outlines */
+.grind svg {
+  transition: transform var(--quarter-ms) var(--click);
+}
+.grind[aria-checked="true"] svg {
+  transform: rotate(90deg);
+}
+.grind path {
+  transition: fill var(--quarter-ms) linear;
+}
+@media (hover: hover) {
+  .grind:hover svg {
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cap--fold {
+    transition: none !important;
+  }
+  .cap > i > b,
+  .cap > span,
+  .blk svg,
+  .qmark,
+  .grind svg {
+    transition: none !important;
+  }
+  .cap:hover > i > b,
+  .cap:hover > span,
+  .blk:hover svg,
+  .blk:active svg,
+  .qrow:hover .qmark--shut,
+  .grind:hover svg {
+    transform: none !important;
+  }
+  .qmark path {
+    transition: fill var(--close-ms) linear;
+  }
+}

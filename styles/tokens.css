@@ -1,0 +1,47 @@
+/*
+ * OBLO tokens for CSS. Every value comes from styles/tokens.ts: `cssVars` there is set inline on
+ * <html> by app/layout.tsx. The values below only mirror it so this file reads on its own, and the
+ * breakpoints mirror FRAME and MEDIA (768, 1024, 1280; media queries cannot read variables).
+ */
+:root {
+  --accent: #ffaa00;
+  --ink: #47061f;
+  --light: #ffece4;
+  --ink-raised: #5e1230;
+  --drop: #2b0312;
+  --pack-1: #7fd1ff;
+  --pack-2: #ff7fb0;
+  --pack-3: #ff7557;
+  --drop-y: 10px;
+  --t-min: 13px;
+  --tap: 44px;
+  --compact-u: 1.2px;
+  --placeholder-alpha: 0.7;
+  --font-display: var(--font-unbounded), "Unbounded", "Syne", sans-serif;
+  --font-text: var(--font-familjen), "Familjen Grotesk", "Work Sans", sans-serif;
+  --radius-full: 9999px;
+  /* one design unit: 1px of the 1440 frame on desktop, of the 375 frame on the phone */
+  --u: calc(100cqw / 1440);
+  /* 1 between 768 and 1279 (compact desktop), 0 elsewhere: lets one value differ there */
+  --cmp: 0;
+  /* 1 between 768 and 1023 (menu circle instead of the nav blocks), 0 elsewhere */
+  --mnu: 0;
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --u: calc(100cqw / 375);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  :root {
+    --cmp: 1;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  :root {
+    --mnu: 1;
+  }
+}
